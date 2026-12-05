@@ -15,6 +15,7 @@ export class Input {
     this.touchMove = { x: 0, y: 0 };
     this.onLockChange = null;
     this.uiOpen = false;
+    this.freeMouse = false;
 
     const prevent = new Set(['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab', 'KeyQ', 'KeyF', 'KeyE', 'KeyR', 'KeyM', 'ShiftLeft', 'ControlLeft', 'AltLeft']);
     window.addEventListener('keydown', (e) => {
@@ -27,7 +28,7 @@ export class Input {
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     document.addEventListener('contextmenu', (e) => e.preventDefault());
     canvas.addEventListener('mousedown', (e) => {
-      if (!this.locked && !this.touch) { this.requestLock(); if (!this.everLocked) return; }
+      if (!this.locked && !this.touch && !this.freeMouse) { this.requestLock(); if (!this.everLocked) return; }
       if (e.button === 0) { this.lmb = true; this.pressed.add('Mouse0'); }
       if (e.button === 2) { this.rmb = true; this.pressed.add('Mouse2'); }
     });
@@ -36,7 +37,7 @@ export class Input {
       if (e.button === 2 && this.rmb) { this.rmb = false; this.released.add('Mouse2'); }
     });
     window.addEventListener('mousemove', (e) => {
-      if (!this.locked) return;
+      if (!this.locked && !(this.freeMouse && !this.uiOpen)) return;
       this.mouseDX += e.movementX; this.mouseDY += e.movementY;
     });
     document.addEventListener('pointerlockchange', () => {
@@ -45,13 +46,25 @@ export class Input {
       if (!this.locked) { this.lmb = this.rmb = false; }
       this.onLockChange?.(this.locked);
     });
+    // Pointer lock refused (e.g. inside a sandboxed frame): fall back to a free
+    // cursor whose movement still turns the camera, so the game stays playable.
+    document.addEventListener('pointerlockerror', () => { if (!this.everLocked && !this.touch) this.freeMouse = true; });
     window.addEventListener('wheel', (e) => { if (this.locked) e.preventDefault(); }, { passive: false });
     if (this.touch) this._buildTouch(ui);
   }
 
   requestLock() {
     if (this.touch || this.uiOpen) return;
-    try { const p = this.canvas.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => { try { this.canvas.requestPointerLock(); } catch (e) { /* ignore */ } }); } catch (e) { try { this.canvas.requestPointerLock(); } catch (e2) { /* ignore */ } }
+    const plain = () => {
+      try {
+        const q = this.canvas.requestPointerLock();
+        if (q && q.catch) q.catch(() => { if (!this.everLocked) this.freeMouse = true; });
+      } catch (e) { if (!this.everLocked) this.freeMouse = true; }
+    };
+    try {
+      const p = this.canvas.requestPointerLock({ unadjustedMovement: true });
+      if (p && p.catch) p.catch(plain);
+    } catch (e) { plain(); }
   }
   exitLock() { if (document.pointerLockElement) document.exitPointerLock(); }
 
