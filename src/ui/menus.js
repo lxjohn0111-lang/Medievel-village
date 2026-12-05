@@ -191,6 +191,7 @@ export function openPause(g) {
         <button class="btn" data-a="map">Map & Journal</button>
         <button class="btn" data-a="settings">Settings</button>
         <button class="btn" data-a="controls">Controls</button>
+        <button class="btn" data-a="training">Training dummy</button>
         <button class="btn" data-a="restart" style="opacity:.8">Begin a new journey…</button>`;
     } else if (tab === 'settings') {
       const sl = (k, label, min, max, stepv) => `<div class="set"><span>${label}</span><input type="range" min="${min}" max="${max}" step="${stepv}" value="${set[k]}" data-k="${k}"></div>`;
@@ -220,6 +221,7 @@ export function openPause(g) {
       if (a === 'resume') g.hud.closeModal();
       else if (a === 'map') { g.hud.closeModal(true); openMap(g); }
       else if (a === 'doRestart') g.restart();
+      else if (a === 'training') { g.hud.closeModal(); g.tutorial.begin(); }
       else render(a);
     });
   };

@@ -99,7 +99,7 @@ export class HUD {
     this.hintT -= dt;
     if (this.hintT <= 0) {
       this.hintEl.classList.remove('on');
-      if (this.hintQueue.length && this.hintT < -0.5) { const t = this.hintQueue.shift(); this.hintEl.innerHTML = t; this.hintEl.classList.add('on'); this.hintT = 6.5; }
+      if (this.hintQueue.length && this.hintT < -0.5 && !g.tutorial?.active) { const t = this.hintQueue.shift(); this.hintEl.innerHTML = t; this.hintEl.classList.add('on'); this.hintT = 6.5; }
     }
     this.clickPlay.style.display = (!g.input.locked && !g.input.freeMouse && !g.input.touch && !this.modal && !P.dead) ? 'block' : 'none';
     if (g.input.everLocked) this.clickPlay.textContent = 'Click to resume';

@@ -18,6 +18,7 @@ import { SWORDS } from '../entities/models.js';
 import { Player } from './player.js';
 import { Enemy, NPC, Animal } from './actors.js';
 import { Props } from './props.js';
+import { Tutorial } from './tutorial.js';
 import { Input } from './input.js';
 import { FX } from '../fx/particles.js';
 import { Audio } from '../audio/audio.js';
@@ -98,6 +99,7 @@ export class Game {
     this.player = new Player(this);
     this.vm = new Viewmodel(this.vmScene, this.mats);
     this.props = new Props(this);
+    this.tutorial = new Tutorial(this);
     this.actors = { enemies: [], npcs: [], animals: [] };
     this.spawnNPCs();
     this.spawnAnimals();
@@ -352,7 +354,7 @@ export class Game {
       targets.push([d, e]);
     }
     targets.sort((a, b) => a[0] - b[0]);
-    let hits = 0;
+    let hits = this.tutorial.strike(kind, reach, arc) ? 1 : 0;
     for (const [, e] of targets.slice(0, maxHits)) {
       const crit = Math.random() < st.crit + (kind === 'heavy' ? 0.12 : 0);
       let dmg = st.dmg * mult * (crit ? 1.85 : 1) * rnd(0.92, 1.08);
@@ -789,7 +791,7 @@ export class Game {
 
   newGamePlus() {
     const S = this.state;
-    const keep = { level: S.level, xp: S.xp, gold: S.gold, sword: S.sword, shield: S.shield, armor: S.armor, perks: S.perks, maxPotions: S.maxPotions, sunstones: S.sunstones, stoneMap: S.stoneMap, chestMap: S.chestMap, hints: S.hints, discovered: S.discovered };
+    const keep = { tutorialDone: true, level: S.level, xp: S.xp, gold: S.gold, sword: S.sword, shield: S.shield, armor: S.armor, perks: S.perks, maxPotions: S.maxPotions, sunstones: S.sunstones, stoneMap: S.stoneMap, chestMap: S.chestMap, hints: S.hints, discovered: S.discovered };
     this.state = Object.assign(defaultState(), keep, { ngPlus: true, step: 1, sunfire: false });
     this.save();
     location.reload();
@@ -851,8 +853,9 @@ export class Game {
     this.hud.updateStats();
     if (this.isNew) {
       setTimeout(() => this.hud.showBanner('Knight of Merrowdale', 'The vale awaits its champion', true, 5), 600);
-      setTimeout(() => this.hud.hint('move', this.input.touch ? 'Drag the <b>left stick</b> to walk, swipe the right side to look' : '<b>WASD</b> to walk · <b>Shift</b> to sprint · <b>Space</b> to jump · <b>Mouse</b> to look'), 3000);
-      setTimeout(() => this.hud.hint('compass', 'Follow the <b>◆ golden marker</b> on your compass down to the village'), 9000);
+      // first steps are taught by the training dummy (see tutorial.js)
+      if (!this.state.tutorialDone) this.tutorialPending = true;
+      else setTimeout(() => this.hud.hint('compass', 'Follow <b>◆</b> to the village'), 6000);
     } else {
       setTimeout(() => this.hud.showBanner('Welcome Back', `Day ${this.day.dayCount} in the Vale of Merrowdale`, false, 3), 500);
     }
@@ -933,6 +936,11 @@ export class Game {
     if (combat) this.combatT = 4; else this.combatT -= dt;
     this.inCombat = this.combatT > 0;
     this.props.update(dt);
+    this.sinceStart = (this.sinceStart || 0) + realDt;
+    if (this.tutorialPending && this.sinceStart > 3.8 && (this.input.locked || this.input.freeMouse || this.input.touch) && !this.hud.modal && !this.player.dead) {
+      this.tutorialPending = false; this.tutorial.begin();
+    }
+    this.tutorial.update(dt);
     this.updateSpawners(dt);
     this.updateStory(dt);
     // boss bar

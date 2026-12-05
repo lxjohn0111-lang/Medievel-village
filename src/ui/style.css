@@ -219,3 +219,45 @@ body.touchmode .vitals { bottom: auto; top: calc(134px * var(--s)); }
 body.touchmode .purse { bottom: auto; top: calc(64px * var(--ts, 1)); }
 body.touchmode .hint { bottom: auto; top: 30%; max-width: 58vw; white-space: normal; }
 body.touchmode .clickplay { display: none; }
+
+/* ---- first-time training card */
+.tut { position: absolute; left: 50%; bottom: calc(150px * var(--s)); transform: translateX(-50%) scale(0.8); opacity: 0; transition: opacity 0.25s, transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1); text-align: center; padding: calc(10px * var(--s)) calc(26px * var(--s)) calc(12px * var(--s)); min-width: calc(210px * var(--s)); background: rgba(24, 15, 19, 0.84); box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--gold2), 0 0 0 6px var(--ink), 0 10px 26px rgba(0, 0, 0, 0.45); pointer-events: none; }
+.tut.on { opacity: 1; transform: translateX(-50%) scale(1); }
+.tut.done { box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--gold), 0 0 0 6px var(--ink), 0 0 30px rgba(232, 193, 112, 0.55); }
+.tut.done .tut-word, .tut.final .tut-word { color: var(--gold); animation: tutpop 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.tut.final .tut-word { font-family: 'Jacquarda Bastarda 9', serif; font-size: calc(34px * var(--s)); }
+.tut-dots { display: flex; gap: calc(5px * var(--s)); justify-content: center; margin-bottom: calc(9px * var(--s)); }
+.tut-dots i { width: calc(8px * var(--s)); height: calc(8px * var(--s)); background: #4a3838; box-shadow: 0 0 0 1px var(--ink); }
+.tut-dots i.d { background: var(--gold); }
+.tut-dots i.c { background: var(--cream); animation: tutblink 0.8s steps(2) infinite; }
+.tut-keys { display: flex; gap: calc(7px * var(--s)); justify-content: center; align-items: center; min-height: calc(46px * var(--s)); }
+.tut-word { font-size: calc(22px * var(--s)); margin-top: calc(8px * var(--s)); text-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
+.tut-word em { font-style: normal; color: var(--gold); margin-left: 4px; }
+.tut-word b { color: var(--gold); font-weight: 400; }
+.tut-skip { position: absolute; right: calc(8px * var(--s)); bottom: calc(3px * var(--s)); font-size: calc(11px * var(--s)); opacity: 0.5; pointer-events: auto; cursor: pointer; padding: 4px; }
+.tut .kc { display: inline-block; min-width: calc(34px * var(--s)); height: calc(34px * var(--s)); line-height: calc(34px * var(--s)); padding: 0 calc(7px * var(--s)); font-size: calc(17px * var(--s)); background: var(--cream); color: var(--ink); text-shadow: none; box-shadow: 0 0 0 2px var(--ink), 0 4px 0 2px var(--gold2); animation: tutkey 1.3s ease-in-out infinite; }
+.tut .kc.wide { min-width: calc(110px * var(--s)); }
+.tut .kc:nth-child(2) { animation-delay: 0.16s; } .tut .kc:nth-child(3) { animation-delay: 0.32s; } .tut .kc:nth-child(4) { animation-delay: 0.48s; }
+.tut .ms { position: relative; display: inline-block; width: calc(26px * var(--s)); height: calc(38px * var(--s)); border-radius: calc(13px * var(--s)) calc(13px * var(--s)) calc(15px * var(--s)) calc(15px * var(--s)); background: var(--cream); box-shadow: 0 0 0 2px var(--ink); overflow: hidden; }
+.tut .ms::before, .tut .ms::after { content: ''; position: absolute; top: 0; width: 50%; height: 42%; box-sizing: border-box; border-bottom: 2px solid var(--ink); }
+.tut .ms::before { left: 0; border-right: 2px solid var(--ink); }
+.tut .ms::after { right: 0; }
+.tut .ms.l::before, .tut .ms.r::after { animation: tutclick 0.9s steps(2) infinite; }
+.tut .ms.look { animation: tutlook 1.5s ease-in-out infinite; }
+.tut .holdbar { display: inline-block; width: calc(64px * var(--s)); height: calc(10px * var(--s)); background: #3a2a2a; box-shadow: 0 0 0 2px var(--ink); }
+.tut .holdbar i { display: block; height: 100%; width: 0; background: var(--gold); animation: tuthold 1.5s steps(8) infinite; }
+.tut .tb { display: inline-grid; place-items: center; width: calc(42px * var(--s)); height: calc(42px * var(--s)); border-radius: 50%; font-size: calc(26px * var(--s)); line-height: 1; background: rgba(40, 26, 28, 0.9); box-shadow: 0 0 0 2px var(--gold); animation: tutkey 1.3s ease-in-out infinite; }
+.tut .tstick { position: relative; display: inline-block; width: calc(44px * var(--s)); height: calc(44px * var(--s)); border-radius: 50%; box-shadow: 0 0 0 2px var(--gold2); }
+.tut .tstick i { position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; border-radius: 50%; background: var(--gold); animation: tutstick 1.6s ease-in-out infinite; }
+.tut .swipe { display: inline-block; font-size: calc(28px * var(--s)); animation: tutlook 1.5s ease-in-out infinite; }
+.tut .crest { display: inline-block; width: calc(34px * var(--s)); height: calc(40px * var(--s)); background: linear-gradient(90deg, transparent 42%, #7a4a1a 42% 58%, transparent 58%), linear-gradient(180deg, transparent 30%, #7a4a1a 30% 44%, transparent 44%), linear-gradient(135deg, #fff1b8, var(--gold) 45%, var(--gold2)); clip-path: polygon(0 0, 100% 0, 100% 52%, 50% 100%, 0 52%); filter: drop-shadow(0 0 0 var(--ink)); animation: tutpop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.touch .tut-glow { animation: tutglow 0.9s ease-in-out infinite; }
+body.touchmode .tut { bottom: auto; top: calc(58px * var(--s) + 8px); --s: var(--ts, 1); }
+@keyframes tutpop { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+@keyframes tutblink { 50% { background: var(--gold); } }
+@keyframes tutkey { 0%, 55%, 100% { transform: translateY(0); } 65%, 80% { transform: translateY(3px); box-shadow: 0 0 0 2px var(--ink), 0 1px 0 2px var(--gold2); } }
+@keyframes tutclick { 0% { background: var(--gold); } 50% { background: #fff4c8; } }
+@keyframes tutlook { 0%, 100% { transform: translateX(calc(-12px * var(--s))) rotate(-8deg); } 50% { transform: translateX(calc(12px * var(--s))) rotate(8deg); } }
+@keyframes tuthold { 0% { width: 0; } 75%, 100% { width: 100%; } }
+@keyframes tutstick { 0%, 100% { transform: translate(0, -35%); } 25% { transform: translate(35%, 0); } 50% { transform: translate(0, 35%); } 75% { transform: translate(-35%, 0); } }
+@keyframes tutglow { 50% { background: rgba(232, 193, 112, 0.5); box-shadow: 0 0 0 3px #fff4c8, 0 0 22px 8px rgba(232, 193, 112, 0.8); } }
