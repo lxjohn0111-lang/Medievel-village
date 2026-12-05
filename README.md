@@ -78,6 +78,8 @@ npm install
 npm run dev      # local dev server
 npm run build    # production build into dist/
 npm run zip      # packs dist/ into knight-of-merrowdale.zip
+npm run build:page  # standalone web-page build into dist-page/ (three.js and
+                    # fonts from public CDNs, no CrazyGames SDK)
 ```
 
 To publish, upload `knight-of-merrowdale.zip` as an HTML5 game in the
