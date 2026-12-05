@@ -5,16 +5,16 @@ import { U, skyMaterial } from './shared.js';
 const c = (h) => new THREE.Color(h);
 // t: 0 = midnight, 0.25 = sunrise, 0.5 = noon, 0.75 = sunset
 const KEYS = [
-  { t: 0.00, zen: c(0x060a1e), hor: c(0x1c2246), gnd: c(0x10142a), sun: c(0x6a7ab8), sunI: 0.35, hemiS: c(0x2a3466), hemiG: c(0x141420), hemiI: 0.55, cl: c(0x8a90b8), cs: c(0x262a4a), exp: 1.25, fog: 0.0065, night: 1, glow: 1 },
-  { t: 0.20, zen: c(0x0e1430), hor: c(0x2c2a54), gnd: c(0x181a34), sun: c(0x6a7ab8), sunI: 0.3, hemiS: c(0x2e3468), hemiG: c(0x181822), hemiI: 0.55, cl: c(0x9a90c0), cs: c(0x2e2c52), exp: 1.2, fog: 0.0070, night: 0.95, glow: 1 },
+  { t: 0.00, zen: c(0x060a1e), hor: c(0x1c2246), gnd: c(0x10142a), sun: c(0x8c9cdc), sunI: 0.85, hemiS: c(0x44508e), hemiG: c(0x1e2032), hemiI: 0.95, cl: c(0x8a90b8), cs: c(0x262a4a), exp: 1.4, fog: 0.0065, night: 1, glow: 1 },
+  { t: 0.20, zen: c(0x0e1430), hor: c(0x2c2a54), gnd: c(0x181a34), sun: c(0x8c9cdc), sunI: 0.75, hemiS: c(0x48508e), hemiG: c(0x202232), hemiI: 0.9, cl: c(0x9a90c0), cs: c(0x2e2c52), exp: 1.35, fog: 0.0070, night: 0.95, glow: 1 },
   { t: 0.255, zen: c(0x3a4a8a), hor: c(0xf0a080), gnd: c(0x7a6a8a), sun: c(0xff9a50), sunI: 1.6, hemiS: c(0x8a8ac8), hemiG: c(0x5a4a40), hemiI: 0.8, cl: c(0xffd0a0), cs: c(0x7a6a9a), exp: 1.0, fog: 0.0056, night: 0.2, glow: 0.6 },
   { t: 0.32, zen: c(0x3e66b8), hor: c(0xbcc0e0), gnd: c(0x8a88a8), sun: c(0xffd8a0), sunI: 2.7, hemiS: c(0x9aa8e0), hemiG: c(0x6a5a40), hemiI: 0.95, cl: c(0xfff4e8), cs: c(0x8a90c4), exp: 1.0, fog: 0.0043, night: 0, glow: 0 },
   { t: 0.50, zen: c(0x3a64c0), hor: c(0xbccbe8), gnd: c(0x8a92b0), sun: c(0xfff0d8), sunI: 3.0, hemiS: c(0xa0b4e8), hemiG: c(0x6a6048), hemiI: 1.0, cl: c(0xffffff), cs: c(0x9aa2cc), exp: 0.95, fog: 0.0039, night: 0, glow: 0 },
   { t: 0.66, zen: c(0x3c58b0), hor: c(0xb4b4dc), gnd: c(0x8a88b0), sun: c(0xffd294), sunI: 3.1, hemiS: c(0x9a9ce0), hemiG: c(0x7a5a3a), hemiI: 1.0, cl: c(0xfff2e0), cs: c(0x8486c4), exp: 1.05, fog: 0.0040, night: 0, glow: 0 },
   { t: 0.72, zen: c(0x3a4aa0), hor: c(0xbcaed4), gnd: c(0x8a7ea6), sun: c(0xffb466), sunI: 2.9, hemiS: c(0x8e8ad4), hemiG: c(0x7a5434), hemiI: 0.95, cl: c(0xffe4bc), cs: c(0x7c78b8), exp: 1.05, fog: 0.0043, night: 0, glow: 0.1 },
   { t: 0.765, zen: c(0x2c3474), hor: c(0xf08a6a), gnd: c(0x6a5274), sun: c(0xff7a3a), sunI: 1.7, hemiS: c(0x6a62a8), hemiG: c(0x4a3228), hemiI: 0.72, cl: c(0xffb08a), cs: c(0x5a4a86), exp: 1.05, fog: 0.0053, night: 0.25, glow: 0.7 },
-  { t: 0.81, zen: c(0x101634), hor: c(0x3a2a5a), gnd: c(0x1c1a34), sun: c(0x6a7ab8), sunI: 0.3, hemiS: c(0x2e3468), hemiG: c(0x181822), hemiI: 0.55, cl: c(0x8a80b0), cs: c(0x2a2a4e), exp: 1.2, fog: 0.0070, night: 0.95, glow: 1 },
-  { t: 1.00, zen: c(0x060a1e), hor: c(0x1c2246), gnd: c(0x10142a), sun: c(0x6a7ab8), sunI: 0.35, hemiS: c(0x2a3466), hemiG: c(0x141420), hemiI: 0.55, cl: c(0x8a90b8), cs: c(0x262a4a), exp: 1.25, fog: 0.0065, night: 1, glow: 1 },
+  { t: 0.81, zen: c(0x101634), hor: c(0x3a2a5a), gnd: c(0x1c1a34), sun: c(0x8c9cdc), sunI: 0.75, hemiS: c(0x48508e), hemiG: c(0x202232), hemiI: 0.9, cl: c(0x8a80b0), cs: c(0x2a2a4e), exp: 1.35, fog: 0.0070, night: 0.95, glow: 1 },
+  { t: 1.00, zen: c(0x060a1e), hor: c(0x1c2246), gnd: c(0x10142a), sun: c(0x8c9cdc), sunI: 0.85, hemiS: c(0x44508e), hemiG: c(0x1e2032), hemiI: 0.95, cl: c(0x8a90b8), cs: c(0x262a4a), exp: 1.4, fog: 0.0065, night: 1, glow: 1 },
 ];
 
 const tmpA = new THREE.Color(), tmpB = new THREE.Color();

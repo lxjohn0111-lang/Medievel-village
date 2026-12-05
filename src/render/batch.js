@@ -88,7 +88,7 @@ export class Batch {
     for (const k in faces) {
       if (opts.skip && opts.skip.includes(k)) continue;
       const f = faces[k];
-      const t = typeof tile === 'object' ? (tile[k] ?? tile.side ?? tile.all) : tile;
+      const t = typeof tile === 'object' ? (k in tile ? tile[k] : (tile.side ?? tile.all)) : tile;
       if (t === undefined || t === null) continue;
       const u1 = st ? 0.999 : f[4] / tm, v1 = st ? 0.999 : f[5] / tm;
       const uvs = [[off[0], off[1]], [off[0] + u1, off[1]], [off[0] + u1, off[1] + v1], [off[0], off[1] + v1]];
