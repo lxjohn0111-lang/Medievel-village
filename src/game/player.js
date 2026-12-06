@@ -128,7 +128,7 @@ export class Player {
     this.blocking = wantBlock;
 
     // dodge
-    if ((inp.hit('KeyQ') || inp.hit('AltLeft') || inp.hit('ControlLeft') || inp.hit('KeyC')) && (!this.action || canAct || this.action === 'charge') && this.grounded) {
+    if ((inp.hit('KeyC') || inp.hit('KeyQ') || inp.hit('AltLeft')) && (!this.action || canAct || this.action === 'charge') && this.grounded) {
       if (this.useStamina(22)) {
         const mx = inp.moveX, my = inp.moveY;
         const f = this.forward(), r = new THREE.Vector3(-f.z, 0, f.x);

@@ -13,16 +13,16 @@ The game starts in gameplay as soon as it loads. There is no title menu.
 
 | Action | Keyboard / mouse | Touch |
 | --- | --- | --- |
-| Move / look | WASD / mouse | left stick / drag |
+| Move / look | WASD or arrow keys (ZQSD on AZERTY) / mouse | left stick / drag |
 | Sprint, jump | Shift, Space | buttons |
 | Attack (tap for a 3-hit combo, hold to charge a heavy blow) | Left click | ⚔ |
 | Block (raise just before a hit to parry) | Right click | shield |
 | Shield bash | Left click while blocking | ⚔ while blocking |
-| Dodge roll | Q / Alt / C | ↯ |
+| Dodge roll | C / Q | ↯ |
 | Drink a healing draught | R / F | ♥ |
 | Talk, open, interact | E | E |
 | Map and journal | M / Tab | ⌖ |
-| Pause and settings | Esc | II |
+| Pause and settings | P / Esc | II |
 
 ## What's in the game
 
@@ -74,8 +74,9 @@ SDK is missing it falls back to localStorage and skips ads.
 - **Rewarded ads.** Always optional and clearly labelled. One revives you where
   you fell; another gives free merchant draughts on a 4-minute cooldown.
 - **Ad safety.** While any ad runs, the game is paused and all audio is muted.
-- **Saving.** Progress and settings go through `SDK.data` with a localStorage
-  fallback.
+- **Saving.** Progress and settings go only through the `SDK.data` module:
+  cloud-synced for logged-in players, and in the SDK's own store for guests.
+  Plain localStorage is used only when the SDK is not there.
 - **Mute setting.** The platform's `muteAudio` setting is honoured live.
 
 ## Develop and build
@@ -84,11 +85,16 @@ SDK is missing it falls back to localStorage and skips ads.
 npm install
 npm run dev      # local dev server
 npm run build    # production build into dist/
-npm run zip      # packs dist/ into knight-of-merrowdale.zip
+npm run build:cg # one self-contained index.html, zipped into
+                 # crazygames-upload/knight-of-merrowdale.zip
 npm run build:page  # standalone web-page build into dist-page/ (three.js and
                     # fonts from public CDNs, no CrazyGames SDK)
 ```
 
-To publish, upload `knight-of-merrowdale.zip` as an HTML5 game in the
-CrazyGames developer portal. `index.html` sits at the root of the archive,
-and all asset paths are relative.
+`crazygames-upload/` holds everything for the CrazyGames submission:
+- the zip, which contains only `index.html`
+- the landscape and portrait preview videos
+- the description and controls text
+- a checklist of the portal settings
+
+See `crazygames-upload/README.md`.

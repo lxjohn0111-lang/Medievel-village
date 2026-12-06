@@ -20,7 +20,7 @@ const STEPS = [
   { id: 'strike', word: 'Hit it!', keys: [['ml']], touch: [['tb', '⚔']], btn: 't-attack', need: 3 },
   { id: 'heavy', word: 'Hold · Smash!', keys: [['mh']], touch: [['tb', '⚔', 'hold']], btn: 't-attack' },
   { id: 'block', word: 'Block!', keys: [['mr']], touch: [['tb', '🛡']], btn: 't-block' },
-  { id: 'dodge', word: 'Roll!', keys: [['k', 'Q']], touch: [['tb', '↯']], btn: 't-dodge' },
+  { id: 'dodge', word: 'Roll!', keys: [['k', 'C']], touch: [['tb', '↯']], btn: 't-dodge' },
 ];
 
 // ------------------------------------------------------------------ the dummy

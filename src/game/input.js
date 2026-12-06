@@ -18,7 +18,7 @@ export class Input {
     this.uiOpen = false;
     this.freeMouse = false;
 
-    const prevent = new Set(['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab', 'KeyQ', 'KeyF', 'KeyE', 'KeyR', 'KeyM', 'ShiftLeft', 'ControlLeft', 'AltLeft']);
+    const prevent = new Set(['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab', 'KeyQ', 'KeyF', 'KeyE', 'KeyR', 'KeyM', 'ShiftLeft', 'AltLeft']);
     window.addEventListener('keydown', (e) => {
       if (prevent.has(e.code) || e.code.startsWith('Arrow')) e.preventDefault();
       if (!this.keys.has(e.code)) this.pressed.add(e.code);

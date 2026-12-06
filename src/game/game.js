@@ -1008,7 +1008,7 @@ export class Game {
   handleUIKeys() {
     const inp = this.input, hud = this.hud;
     const k = inp.pressed;
-    if (k.has('Escape')) {
+    if (k.has('Escape') || k.has('KeyP')) {
       if (hud.modal) { if (!['death', 'ending'].includes(hud.modal.kind)) hud.closeModal(); }
       else if (!this.player.dead && this.started) openPause(this);
     }

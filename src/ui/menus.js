@@ -208,9 +208,9 @@ export function openPause(g) {
       panel.querySelector('[data-inv]').onclick = () => { set.invertY = !set.invertY; g.applySettings(); render('settings'); };
     } else if (tab === 'controls') {
       panel.innerHTML = `<h2 class="title-font">Controls</h2><div class="controls">
-        <b>WASD</b> move<br><b>Mouse</b> look<br><b>Shift</b> sprint<br><b>Space</b> jump<br><b>Q / Ctrl</b> dodge roll<br>
+        <b>WASD / arrows</b> move<br><b>Mouse</b> look<br><b>Shift</b> sprint<br><b>Space</b> jump<br><b>C / Q</b> dodge roll<br>
         <b>Left click</b> strike (chain 3)<br><b>Hold left</b> charged heavy blow<br><b>Right click</b> raise shield<br><b>Block just in time</b> PARRY<br><b>Left while blocking</b> shield bash<br>
-        <b>E</b> talk / interact<br><b>R / F</b> drink a draught<br><b>M / Tab</b> map & journal<br><b>Esc</b> pause</div>
+        <b>E</b> talk / interact<br><b>R / F</b> drink a draught<br><b>M / Tab</b> map & journal<br><b>P / Esc</b> pause</div>
         <button class="btn" data-a="main" style="text-align:center">Back</button>`;
     } else if (tab === 'restart') {
       panel.innerHTML = `<h2 class="title-font">New Journey?</h2><div style="text-align:center;margin-bottom:10px">All progress in this vale will be lost.</div>
