@@ -91,7 +91,8 @@ export class Game {
     this.veg.plant();
     this.grass = new GrassField(this.scene, this.terrain, this.tex);
     progress(0.76, 'Waking the townsfolk…'); await nextFrame();
-    this.input = new Input(renderer.domElement, document.getElementById('ui'));
+    const device = this.platform.deviceType();
+    this.input = new Input(renderer.domElement, document.getElementById('ui'), device ? device !== 'desktop' : null);
     if (this.input.touch) document.body.classList.add('touchmode');
     this.audio = new Audio();
     this.fx = new FX(this);

@@ -1,0 +1,13 @@
+Knight of Merrowdale is a first-person medieval adventure set in a hand-crafted pixel-art valley. Walk down from Highwold Ridge into a living village, answer the reeve's plea and fight to relight the Sun Wardens' beacons before the Hollow Warlord claims the vale.
+
+Every fight is about timing. Chain three-hit combos, hold the attack for a charged heavy blow, raise your shield at the last moment to parry into a slow-motion riposte, or roll through an attack. You will face wolves and their alpha, Pinewood bandits and archers, skeletons, hollow knights, Gorran the Red and finally the Hollow Warlord.
+
+Features:
+- A full story of 12 quest steps, from the first road to the Hollow Keep, plus New Game+
+- A quick hands-on tutorial with a straw training dummy
+- A yellow arrow that always shows where to go next
+- Level up, choose from 11 perks, and buy 5 swords, 4 shields and 4 armours from the smith
+- Bounties, treasure maps, 12 hidden chests and 10 Sunstones to find
+- A day and night cycle: villagers go home at dusk and raiders strike the village at night
+- Procedural music and spatial sound
+- Your progress is saved automatically

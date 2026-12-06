@@ -14,6 +14,7 @@ export class Platform {
     this.gameplayOn = false;
     this.onAdStart = null; this.onAdEnd = null;
     this.onMuteChange = null;
+    this.dataOff = false;
   }
 
   async init() {
@@ -80,17 +81,31 @@ export class Platform {
     return ok ? 'ok' : 'failed';
   }
 
-  // ---- data: SDK data module (cloud-synced for logged-in players) with localStorage fallback
+  // ---- data: progress lives in the SDK data module (cloud-synced for
+  // logged-in players, the SDK's own localStorage store for guests). Plain
+  // localStorage is used only when the SDK is absent (local play, standalone
+  // page) or when the data module is switched off for this game.
+  get cloudData() { return !!(this.sdk && this.available && this.sdk.data && !this.dataOff); }
+  _dataFail(e) {
+    console.warn('[CrazyGames] data module error', e?.code || e?.message || e);
+    if (e && e.code === 'dataModuleDisabled') this.dataOff = true;
+  }
   getItem(key) {
-    try { if (this.sdk?.data) { const v = this.sdk.data.getItem(key); if (v !== null && v !== undefined) return v; } } catch (e) { /* noop */ }
+    if (this.cloudData) { try { return this.sdk.data.getItem(key); } catch (e) { this._dataFail(e); } }
     try { return localStorage.getItem(key); } catch (e) { return null; }
   }
   setItem(key, value) {
-    try { this.sdk?.data?.setItem(key, value); } catch (e) { /* noop */ }
+    if (this.cloudData) { try { this.sdk.data.setItem(key, String(value)); return; } catch (e) { this._dataFail(e); } }
     try { localStorage.setItem(key, value); } catch (e) { /* noop */ }
   }
   removeItem(key) {
-    try { this.sdk?.data?.removeItem(key); } catch (e) { /* noop */ }
+    if (this.cloudData) { try { this.sdk.data.removeItem(key); return; } catch (e) { this._dataFail(e); } }
     try { localStorage.removeItem(key); } catch (e) { /* noop */ }
+  }
+
+  // 'desktop' | 'tablet' | 'mobile' from CrazyGames' device detection, or null
+  // without the SDK (the game then falls back to touch detection).
+  deviceType() {
+    try { const t = this.sdk?.user?.systemInfo?.device?.type; return t || null; } catch (e) { return null; }
   }
 }

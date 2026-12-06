@@ -1,6 +1,6 @@
 // Keyboard, mouse (pointer lock) and touch input, unified into actions.
 export class Input {
-  constructor(canvas, ui) {
+  constructor(canvas, ui, touchDevice = null) {
     this.canvas = canvas;
     this.keys = new Set();
     this.pressed = new Set();
@@ -11,7 +11,8 @@ export class Input {
     this.sens = 1;
     this.invertY = false;
     this.enabled = true;
-    this.touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    // the platform's device type wins; raw touch detection is only a fallback
+    this.touch = touchDevice ?? ('ontouchstart' in window || navigator.maxTouchPoints > 0);
     this.touchMove = { x: 0, y: 0 };
     this.onLockChange = null;
     this.uiOpen = false;

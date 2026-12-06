@@ -1,17 +1,19 @@
-// Packs dist/ into knight-of-merrowdale.zip (index.html at the archive root),
-// ready to upload as an HTML5 game on the CrazyGames developer portal.
+// Packs a build folder into a zip with index.html at the archive root, ready
+// to upload as an HTML5 game on the CrazyGames developer portal.
+//   node scripts/zip.mjs [folder=dist-cg] [out=crazygames-upload/knight-of-merrowdale.zip]
 // Dependency-free: a minimal ZIP writer using zlib's raw deflate.
-import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { readdirSync, readFileSync, statSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { join, relative, sep, dirname, resolve } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 
 const root = new URL('..', import.meta.url).pathname;
-const dist = join(root, 'dist');
-const out = join(root, 'knight-of-merrowdale.zip');
+const dist = resolve(root, process.argv[2] || 'dist-cg');
+const out = resolve(root, process.argv[3] || 'crazygames-upload/knight-of-merrowdale.zip');
 if (!existsSync(join(dist, 'index.html'))) {
-  console.error('dist/index.html not found: run "npm run build" first.');
+  console.error(`${relative(root, dist)}/index.html not found: run "npm run build:cg" first.`);
   process.exit(1);
 }
+mkdirSync(dirname(out), { recursive: true });
 
 const CRC_TABLE = new Uint32Array(256).map((_, n) => {
   let c = n;

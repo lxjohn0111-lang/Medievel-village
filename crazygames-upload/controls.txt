@@ -1,0 +1,26 @@
+Keyboard and mouse:
+- WASD or arrow keys: move (ZQSD on AZERTY keyboards)
+- Mouse: look around
+- Left click: attack (tap again for a 3-hit combo)
+- Hold left click: charged heavy blow
+- Right click: raise your shield (block just before a hit to parry)
+- Left click while blocking: shield bash
+- C or Q: dodge roll
+- Shift: sprint
+- Space: jump
+- E: talk / interact
+- R or F: drink a healing draught
+- M or Tab: map and journal
+- P or Esc: pause
+
+Touch:
+- Left stick: move
+- Drag on the right side of the screen: look around
+- Sword button: attack (hold for a heavy blow)
+- Shield button: block / parry
+- Lightning button: dodge roll
+- Arrow button: jump
+- Double-arrow button: sprint
+- Heart button: drink a healing draught
+- E button: talk / interact
+- Map and pause buttons at the top right
