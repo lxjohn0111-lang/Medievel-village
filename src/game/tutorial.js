@@ -358,7 +358,7 @@ export class Tutorial {
     const el = this.card;
     setTimeout(() => { el.classList.remove('on'); }, done ? 2400 : 0);
     setTimeout(() => { el.remove(); if (this.card === el) this.card = null; }, done ? 3200 : 600);
-    setTimeout(() => g.hud.hint('compass', 'Follow <b>◆</b> to the village'), done ? 2600 : 400);
+    setTimeout(() => g.hud.hint('compass', 'Follow the <b>yellow arrow</b>'), done ? 2600 : 400);
     g.save();
   }
 

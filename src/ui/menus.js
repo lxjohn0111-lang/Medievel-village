@@ -171,12 +171,13 @@ export function openMap(g) {
   ctx.fillStyle = '#ff5040'; ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(5, 5); ctx.lineTo(-5, 5); ctx.closePath(); ctx.fill();
   ctx.restore();
   const step = STEPS[S.step];
-  panel.innerHTML = `<h2 class="title-font">The Vale of Merrowdale</h2>`;
   panel.appendChild(cv);
-  panel.appendChild(h('div', 'legend', `<span style="color:#ff5040">You</span><span style="color:#ffd040">Objective</span>${S.stoneMap ? '<span style="color:#7ad8ff">Sunstone</span>' : ''}${S.chestMap ? '<span style="color:#e8b84a">Chest</span>' : ''}`));
-  panel.appendChild(h('div', 'qlog', `<b style="color:var(--gold)">${step.chap} — ${step.title}</b><br>${step.objs(g).map((o) => (o.done ? '✓ ' : '◆ ') + o.text).join('<br>')}${S.bounty ? `<br><span style="color:#d8b0ff">✦ Bounty: ${S.bounty.title} ${S.bounty.prog}/${S.bounty.count}</span>` : ''}<br><span style="opacity:.7">Kills ${S.kills} · Sunstones ${S.sunstones.length}/10 · Chests ${S.chests.length}/12 · Level ${S.level}</span>`));
+  const side = h('div', 'map-side', `<h2 class="title-font">The Vale of Merrowdale</h2>`);
+  panel.appendChild(side);
+  side.appendChild(h('div', 'legend', `<span style="color:#ff5040">You</span><span style="color:#ffd040">Objective</span>${S.stoneMap ? '<span style="color:#7ad8ff">Sunstone</span>' : ''}${S.chestMap ? '<span style="color:#e8b84a">Chest</span>' : ''}`));
+  side.appendChild(h('div', 'qlog', `<b style="color:var(--gold)">${step.chap} — ${step.title}</b><br>${step.objs(g).map((o) => (o.done ? '✓ ' : '◆ ') + o.text).join('<br>')}${S.bounty ? `<br><span style="color:#d8b0ff">✦ Bounty: ${S.bounty.title} ${S.bounty.prog}/${S.bounty.count}</span>` : ''}<br><span style="opacity:.7">Kills ${S.kills} · Sunstones ${S.sunstones.length}/10 · Chests ${S.chests.length}/12 · Level ${S.level}</span>`));
   const close = h('button', 'btn', 'Close [M]'); close.style.textAlign = 'center'; close.onclick = () => g.hud.closeModal();
-  panel.appendChild(close);
+  side.appendChild(close);
   g.hud.openModal(panel, { kind: 'map' });
 }
 

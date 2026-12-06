@@ -30,6 +30,9 @@ The game starts in gameplay as soon as it loads. There is no title menu.
   a straw dummy and seven one-word steps (look, walk, jump, strike, smash,
   block, roll). Each step pays a coin and a cheer. Enter (or "skip" on touch)
   skips it, and the pause menu's "Training dummy" replays it.
+- **Yellow waypoint arrow.** A bobbing yellow arrow floats over wherever the
+  current quest sends you: a person, a place or the nearest Sunstone. When the
+  target is off screen, the arrow sits at the screen edge and points the way.
 - **Story.** 12 quest steps that take you from the road into the village to
   the Hollow Keep. Along the way you meet the reeve, the smith, the priest and
   the bandit camp of Gorran the Red, and you finish by fighting the Hollow

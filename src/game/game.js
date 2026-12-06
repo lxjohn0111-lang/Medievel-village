@@ -222,7 +222,7 @@ export class Game {
   npcPos(id) { const n = this.actors.npcs.find((n) => n.id === id); return n ? n.pos : null; }
   nearestStone() {
     let best = null, bd = 1e9; const P = this.player.pos;
-    for (const s of this.props.stones) if (s.m.visible) { const d = Math.hypot(s.it.x - P.x, s.it.z - P.z); if (d < bd) { bd = d; best = { x: s.it.x, z: s.it.z }; } }
+    for (const s of this.props.stones) if (s.m.visible) { const d = Math.hypot(s.it.x - P.x, s.it.z - P.z); if (d < bd) { bd = d; best = { x: s.it.x, y: s.it.y, z: s.it.z }; } }
     return best;
   }
   questTarget() { const st = STEPS[this.state.step]; return st && st.target ? st.target(this) : null; }
@@ -855,7 +855,7 @@ export class Game {
       setTimeout(() => this.hud.showBanner('Knight of Merrowdale', 'The vale awaits its champion', true, 5), 600);
       // first steps are taught by the training dummy (see tutorial.js)
       if (!this.state.tutorialDone) this.tutorialPending = true;
-      else setTimeout(() => this.hud.hint('compass', 'Follow <b>◆</b> to the village'), 6000);
+      else setTimeout(() => this.hud.hint('compass', 'Follow the <b>yellow arrow</b>'), 6000);
     } else {
       setTimeout(() => this.hud.showBanner('Welcome Back', `Day ${this.day.dayCount} in the Vale of Merrowdale`, false, 3), 500);
     }

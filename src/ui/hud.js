@@ -10,6 +10,13 @@ export class HUD {
     this.g = game; this.root = root;
     this.resize();
     window.addEventListener('resize', () => this.resize());
+    // quest waypoint: a bobbing yellow arrow above wherever the story wants you to go
+    this.wp = h('div', 'wp', `<div class="wp-in"><svg viewBox="0 0 16 19" shape-rendering="crispEdges" aria-hidden="true">
+      <path d="M5 1h6v7h4l-7 9.5L1 8h4z" fill="#ffd23a" stroke="#1a1014" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M6.2 2.2h1.6v6.9H4.4l3.6 4.7V15L3.2 9.1h3z" fill="#fff3a8"/>
+      <path d="M9.8 2.2h1v6.9h1.9L8.4 14.8V13l3-3.9H9.8z" fill="#e09a1c"/></svg></div><div class="wp-d"></div>`);
+    root.appendChild(this.wp);
+    this.wpIn = this.wp.querySelector('.wp-in'); this.wpD = this.wp.querySelector('.wp-d');
     // compass
     this.compass = h('div', 'compass');
     this.cStrip = h('div', 'strip'); this.compass.appendChild(this.cStrip);
@@ -63,10 +70,13 @@ export class HUD {
 
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
-    const s = clamp(Math.min(w / 1280, h / 760), 0.42, 1.6);
+    const touch = this.g.input ? this.g.input.touch : ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    // phones and tablets read the HUD from further away: ~30% larger text there
+    const s = touch ? clamp(Math.min(w / 1280, h / 760) * 1.3, 0.55, 1.6) : clamp(Math.min(w / 1280, h / 760), 0.42, 1.6);
     document.documentElement.style.setProperty('--s', s.toFixed(3));
+    this.s = s;
     // touch controls: sized for the thumb, shrunk on short landscape phones
-    const ts = clamp(Math.min(w / 860, h / 470), 0.6, 1.3);
+    const ts = clamp(Math.min(w / 860, h / 470) * 1.15, 0.7, 1.4);
     document.documentElement.style.setProperty('--ts', ts.toFixed(3));
   }
 
@@ -94,6 +104,7 @@ export class HUD {
     const hh = Math.floor(hr), mm = Math.floor((hr - hh) * 6) * 10;
     this.purse.querySelector('.day').textContent = `Day ${g.day.dayCount} · ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}${g.day.isNight ? ' ☾' : ' ☀'}`;
     this.updateCompass();
+    this.updateWaypoint(dt);
     this.updateFloats(dt);
     // hints
     this.hintT -= dt;
@@ -196,6 +207,45 @@ export class HUD {
     this.floatLayer.appendChild(e);
     this.bubbles.push({ e, a: actor, t: 0, life: 3.8 + text.length * 0.03 });
   }
+  updateWaypoint(dt) {
+    const g = this.g, P = g.player, t = g.questTarget();
+    const hide = !t || P.dead || this.modal || g.tutorial?.active || !g.started;
+    this.wpA = clamp((this.wpA || 0) + (hide ? -dt : dt) * 3, 0, 1);
+    if (this.wpA <= 0) { if (this.wp.style.display !== 'none') this.wp.style.display = 'none'; return; }
+    if (hide && !this.wpLast) return;
+    const tgt = hide ? this.wpLast : t;
+    this.wpLast = tgt;
+    // height: over an NPC's head, or hovering above a spot on the map
+    const y = tgt.y !== undefined ? tgt.y + (tgt.isVector3 ? 2.75 : 1.4) : g.terrain.getHeight(tgt.x, tgt.z) + 3.4;
+    const dist = Math.hypot(tgt.x - P.pos.x, tgt.z - P.pos.z);
+    const cam = g.camera, W = window.innerWidth, H = window.innerHeight;
+    cam.updateMatrixWorld();
+    _v.set(tgt.x, y, tgt.z).applyMatrix4(cam.matrixWorldInverse);
+    const behind = _v.z > -0.1;
+    _v.set(tgt.x, y, tgt.z).project(cam);
+    let sx = (_v.x * 0.5 + 0.5) * W, sy = (-_v.y * 0.5 + 0.5) * H;
+    const m = Math.max(46, 70 * (this.s || 1));
+    const onScreen = !behind && sx > m && sx < W - m && sy > m && sy < H - m;
+    let rot = 0, scale = clamp(1.3 - dist / 220, 0.95, 1.25), alpha = this.wpA * clamp((dist - 2.5) / 2.5, 0, 1);
+    if (!onScreen) {
+      // pin to the screen edge and point the way to turn
+      let dx, dy;
+      if (behind) { _v.set(tgt.x, y, tgt.z).applyMatrix4(cam.matrixWorldInverse); dx = Math.sign(_v.x) || 1; dy = 0; }
+      else { dx = sx - W / 2; dy = sy - H / 2; }
+      const k = Math.min((W / 2 - m) / Math.max(1e-3, Math.abs(dx)), (H / 2 - m) / Math.max(1e-3, Math.abs(dy)));
+      sx = W / 2 + dx * k; sy = H / 2 + dy * k;
+      rot = Math.atan2(-dx, dy) * 180 / Math.PI;
+      scale = 0.85; alpha = this.wpA;
+    }
+    if (this.wp.style.display !== 'block') this.wp.style.display = 'block';
+    this.wp.classList.toggle('edge', !onScreen);
+    this.wp.style.opacity = alpha.toFixed(2);
+    this.wp.style.transform = `translate(${sx.toFixed(0)}px, ${sy.toFixed(0)}px) translate(-50%, -100%) scale(${scale.toFixed(2)})`;
+    this.wpIn.style.transform = `rotate(${rot.toFixed(0)}deg)`;
+    const dtext = onScreen && dist > 12 ? Math.round(dist) + 'm' : '';
+    if (this.wpD.textContent !== dtext) this.wpD.textContent = dtext;
+  }
+
   updateFloats(dt) {
     const cam = this.g.camera, W = window.innerWidth, H = window.innerHeight;
     this.floats = this.floats.filter((f) => {
